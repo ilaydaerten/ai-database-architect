@@ -1,0 +1,12 @@
+[
+  {
+    "domain": "University Management System that manages students, instructors, courses, semesters, classrooms, enrollments, prerequisites, grading, and access control within a centralized academic database.",
+    "primary_entity": "Student",
+    "constraint_rule": "Each student must have a unique student number and email address. A course can have multiple students, but a student can register for many courses.",
+    "advanced_feature": "Automatic fine calculation for overdue books, reservation queue management, and availability status tracking for books.",
+    "security_access_control": "Only administrators can create or delete courses. Students can only view and register for courses.",
+    "reporting_requirement": "Generate detailed reports showing: - Student course enrollments per semester with grades and GPA calculations - Instructor teaching loads per semester - Course utilization rates based on classroom capacity - List of students who failed prerequisite requirements but attempted enrollment - Audit logs of enrollment and grade modification activities",
+    "common_tasks": "Booking and managing appointments.",
+    "id": "e5f46d73-e3d5-4f27-b6a1-9e470cc212ce"
+  }
+]

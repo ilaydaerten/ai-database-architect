@@ -1,0 +1,85 @@
+{
+  "project_id": "e5f46d73-e3d5-4f27-b6a1-9e470cc212ce",
+  "business_rules": [
+    {
+      "br_id": 1,
+      "type": "S",
+      "statement": "Every Student entity must have a unique student number as the primary key.",
+      "er_component": "E",
+      "implementation_tip": "Define the Student table with 'student_number' as the PRIMARY KEY.",
+      "rationale": "Ensures each student can be uniquely identified."
+    },
+    {
+      "br_id": 2,
+      "type": "S",
+      "statement": "Every Student entity must have a unique email address.",
+      "er_component": "A",
+      "implementation_tip": "Add a UNIQUE constraint on the 'email' attribute in the Student table.",
+      "rationale": "Prevents multiple students from sharing the same email address."
+    },
+    {
+      "br_id": 3,
+      "type": "R",
+      "statement": "A many-to-many relationship exists between Students and Courses.",
+      "er_component": "R",
+      "implementation_tip": "Create an Enrollment junction table to manage the relationship.",
+      "rationale": "Allows students to enroll in multiple courses and courses to have multiple students."
+    },
+    {
+      "br_id": 4,
+      "type": "S",
+      "statement": "Each course must have a unique course identifier as the primary key.",
+      "er_component": "E",
+      "implementation_tip": "Define the Course table with 'course_id' as the PRIMARY KEY.",
+      "rationale": "Ensures each course can be uniquely identified."
+    },
+    {
+      "br_id": 5,
+      "type": "O",
+      "statement": "Only administrators can create or delete courses.",
+      "er_component": "C",
+      "implementation_tip": "Implement role-based access control to restrict course creation and deletion.",
+      "rationale": "Maintains integrity and control over course management."
+    },
+    {
+      "br_id": 6,
+      "type": "O",
+      "statement": "Students can only view and register for courses.",
+      "er_component": "C",
+      "implementation_tip": "Set permissions for the Student role to allow SELECT and INSERT operations on the Course table.",
+      "rationale": "Ensures students have limited access to course management functionalities."
+    },
+    {
+      "br_id": 7,
+      "type": "T",
+      "statement": "Automate fine calculation for overdue books.",
+      "er_component": "C",
+      "implementation_tip": "Create a trigger that calculates fines upon overdue book status change.",
+      "rationale": "Ensures timely and accurate fine assessments."
+    },
+    {
+      "br_id": 8,
+      "type": "T",
+      "statement": "Generate detailed reports on student course enrollments per semester with grades and GPA calculations.",
+      "er_component": "C",
+      "implementation_tip": "Implement stored procedures to aggregate and calculate required data for reports.",
+      "rationale": "Facilitates efficient reporting on academic performance."
+    },
+    {
+      "br_id": 9,
+      "type": "T",
+      "statement": "Track audit logs of enrollment and grade modification activities.",
+      "er_component": "C",
+      "implementation_tip": "Create triggers to log changes in enrollment and grades to an Audit table.",
+      "rationale": "Enhances accountability and traceability of academic records."
+    },
+    {
+      "br_id": 10,
+      "type": "S",
+      "statement": "Implement a CHECK constraint to ensure students meet prerequisite requirements before enrollment.",
+      "er_component": "C",
+      "implementation_tip": "Define a CHECK constraint in the Enrollment table to validate prerequisites.",
+      "rationale": "Ensures students are eligible for courses they wish to enroll in."
+    }
+  ]
+}
